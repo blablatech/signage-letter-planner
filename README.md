@@ -27,8 +27,15 @@ The available region is overall width minus both margins. Word gaps are fixed; t
 ## Limitations
 This is a measurement guide, not an optical kerning engine or CAD/CAM fabrication file. Boxes in the SVG are not final letter geometry; use actual vector outlines, confirm manufacturing tolerances, fixing points, visual kerning, structural and electrical requirements separately. The height is uniform in this version. SVG physical dimensions are in millimetres; CSV measurements are centimetres.
 
+## Version 0.2.0
+
+Added a centreline coordinate measured from the left sign edge for each letter or group, in both the layout table and CSV. The existing CSV columns retain their order, with the new centreline column appended. Use centrelines as placement references, not as drilling or fixing instructions.
+
+
 ## Tests
 Run `node test.js` (Node 18+). Tests cover automatic and fixed spacing, group parsing, single item centring, overflow, SVG escaping and CSV quoting. The actual browser UI and printed SVG guide should be checked manually before fabrication.
+
+Browser and device-specific checks remain manual.
 
 ## Contributing
 Please open an issue describing measurements, expected gaps and the actual result. Include regression tests in pull requests and avoid sharing private customer artwork.

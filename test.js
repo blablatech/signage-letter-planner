@@ -16,4 +16,8 @@ assert.equal(run('parseLetters("A, 10\\n\\n\\nB, 20")[1].group'),1);
 const s=run('svgGuide(planLetters(parseLetters("<A>, 10"),100,0,0,0,"auto"),100,20)');
 assert.match(s,/width="1000mm"/);assert.match(s,/&lt;A&gt;/);assert.doesNotMatch(s,/<A>/);
 assert.equal(run('csvCell("=1+1")'),JSON.stringify("'=1+1"));
+assert.equal(q.positions[0].centre,18);
+assert.equal(q.positions[1].centre,32);
+assert.equal(run('planLetters(parseLetters("A, 10"),40,5,5,0,"auto").positions[0].centre'),20);
+assert.equal(p.positions[2].centre,90);
 console.log('Letter layout, overflow, grouping, XML and CSV tests passed.');
